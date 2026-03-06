@@ -22,6 +22,12 @@ export const TuiOptions = z.object({
     .enum(["auto", "stacked"])
     .optional()
     .describe("Control diff rendering style: 'auto' adapts to terminal width, 'stacked' always shows single column"),
+  cursor_style: z
+    .object({
+      style: z.enum(["block", "line", "underline"]).optional().describe("Style for your cursor"),
+      blinking: z.boolean().optional().describe("Should cursor blink or not"),
+    })
+    .optional(),
 })
 
 export const TuiInfo = z

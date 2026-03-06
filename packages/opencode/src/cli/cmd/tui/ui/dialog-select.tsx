@@ -10,6 +10,7 @@ import { useDialog, type DialogContext } from "@tui/ui/dialog"
 import { useKeybind } from "@tui/context/keybind"
 import { Keybind } from "@/util/keybind"
 import { Locale } from "@/util/locale"
+import { useTuiConfig } from "../context/tui-config"
 
 export interface DialogSelectProps<T> {
   title: string
@@ -50,6 +51,7 @@ export type DialogSelectRef<T> = {
 export function DialogSelect<T>(props: DialogSelectProps<T>) {
   const dialog = useDialog()
   const { theme } = useTheme()
+  const tuiConfig = useTuiConfig()
   const [store, setStore] = createStore({
     selected: 0,
     filter: "",
@@ -250,6 +252,7 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
             }}
             focusedBackgroundColor={theme.backgroundPanel}
             cursorColor={theme.primary}
+            cursorStyle={tuiConfig.cursor_style}
             focusedTextColor={theme.textMuted}
             ref={(r) => {
               input = r

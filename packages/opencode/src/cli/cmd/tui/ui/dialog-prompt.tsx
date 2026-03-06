@@ -3,6 +3,7 @@ import { useTheme } from "../context/theme"
 import { useDialog, type DialogContext } from "./dialog"
 import { onMount, type JSX } from "solid-js"
 import { useKeyboard } from "@opentui/solid"
+import { useTuiConfig } from "../context/tui-config"
 
 export type DialogPromptProps = {
   title: string
@@ -16,6 +17,7 @@ export type DialogPromptProps = {
 export function DialogPrompt(props: DialogPromptProps) {
   const dialog = useDialog()
   const { theme } = useTheme()
+  const tuiConfig = useTuiConfig()
   let textarea: TextareaRenderable
 
   useKeyboard((evt) => {
@@ -57,6 +59,7 @@ export function DialogPrompt(props: DialogPromptProps) {
           textColor={theme.text}
           focusedTextColor={theme.text}
           cursorColor={theme.text}
+          cursorStyle={tuiConfig.cursor_style}
         />
       </box>
       <box paddingBottom={1} gap={1} flexDirection="row">
